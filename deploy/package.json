@@ -1,0 +1,13 @@
+{
+  "name": "ping-deploy",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "rm -rf public && mkdir public && cp -R ../index.html ../style.css ../js _headers public/",
+    "check": "npm run build && cf deploy ./public --dry-run",
+    "deploy": "npm run build && cf deploy ./public"
+  },
+  "devDependencies": {
+    "cf": "^1.4.0"
+  }
+}

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-palette="abyss">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ping</title>
+  <meta name="claude:search" content="Ping is a first-person sonar horror game played in the browser. You pilot a small salvage submarine through pitch-black flooded caves, where every sonar ping lights the walls in glowing dots and tells blind predators where you are. Recover the lost recordings and get back to the ascent line.">
+  <meta name="theme-color" content="#040a0b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23040a0b'/%3E%3Cg fill='none' stroke='%23cfe6df' stroke-width='2'%3E%3Ccircle cx='16' cy='16' r='11' opacity='.5'/%3E%3Ccircle cx='16' cy='16' r='5'/%3E%3C/g%3E%3Ccircle cx='23' cy='10' r='3' fill='%23f28c28'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <canvas id="view" aria-label="View from the submarine"></canvas>
+
+  <div id="ui">
+    <div id="threat" aria-hidden="true"></div>
+    <div id="flash" aria-hidden="true"></div>
+
+    <div id="hud" hidden>
+      <div class="hud-block" id="hud-task">
+        <p id="hud-objective"></p>
+        <p id="hud-found"></p>
+      </div>
+      <div class="hud-block" id="hud-nav">
+        <p><span id="hud-depth">0</span> m</p>
+        <p id="hud-heading">000°</p>
+      </div>
+      <div class="hud-block" id="hud-sub">
+        <div class="row"><span>Hull</span><span id="hud-hull" role="img"></span></div>
+        <div class="row"><span>Decoys</span><span id="hud-decoys"></span></div>
+      </div>
+      <svg id="reticle" viewBox="-20 -20 40 40" aria-hidden="true">
+        <circle class="pip" r="1.6"/>
+        <circle class="track" r="10"/>
+        <circle id="ret-charge" r="10" pathLength="100" transform="rotate(-90)"/>
+      </svg>
+      <div id="phone">
+        <canvas id="phone-canvas" aria-label="Hydrophone"></canvas>
+        <div id="noise">
+          <span id="noise-bar" aria-hidden="true"><i></i></span>
+          <span id="noise-word">Silent</span>
+        </div>
+      </div>
+      <div id="messages">
+        <p id="hint" role="status" hidden></p>
+        <ul id="captions" aria-live="polite"></ul>
+      </div>
+    </div>
+
+    <div id="touch" hidden>
+      <div id="look"></div>
+      <div id="stick-zone"><div id="stick"><div id="knob"></div></div></div>
+      <div id="buttons">
+        <button type="button" data-t="up" aria-label="Rise">Rise</button>
+        <button type="button" data-t="quiet">Quiet</button>
+        <button type="button" data-t="down" aria-label="Sink">Sink</button>
+        <button type="button" data-t="decoy">Decoy</button>
+        <button type="button" data-t="ping">Ping</button>
+      </div>
+      <button type="button" id="touch-view" aria-label="Change camera view">View</button>
+      <button type="button" id="touch-pause" aria-label="Pause">II</button>
+    </div>
+
+    <main id="screen" hidden></main>
+  </div>
+
+  <noscript><p class="noscript">Ping needs JavaScript to run.</p></noscript>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
